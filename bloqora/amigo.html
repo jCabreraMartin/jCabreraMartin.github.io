@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Te han invitado a Bloqora</title>
+  <meta name="description" content="Invitación al ranking del reto diario de Bloqora, el puzle de bloques gratis y sin anuncios para Android.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:title" content="¿Me ganas en el reto diario de Bloqora?">
+  <meta property="og:description" content="Puzle de bloques gratis y sin anuncios. Añádeme como amigo y compara tu tiempo.">
+  <meta property="og:image" content="https://jcabreramartin.github.io/bloqora/icono-512.png">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .invite { max-width: 30rem; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 1rem; }
+    .invite .code { font-size: 2rem; font-weight: 800; letter-spacing: .12em; padding: .8rem; border-radius: 1rem; background: rgba(255, 201, 60, .18); font-variant-numeric: tabular-nums; }
+    .invite .button { display: block; padding: .9rem 1rem; border-radius: 1rem; font-weight: 800; text-decoration: none; border: 0; font-size: 1rem; cursor: pointer; }
+    .invite .primary { background: #ff7a59; color: #2b1a10; }
+    .invite .secondary { background: rgba(255, 255, 255, .1); color: inherit; border: 2px solid rgba(255, 255, 255, .25); }
+    .invite .note { font-size: .9rem; opacity: .8; }
+  </style>
+</head>
+<body>
+  <main id="contenido" class="section">
+    <article class="container invite">
+      <h1>Te han invitado a Bloqora</h1>
+      <p>Bloqora es un puzle de bloques para Android, <strong>gratis y sin anuncios</strong>. Cada día hay un reto igual para todos: añade a quien te invitó y comparad vuestro tiempo.</p>
+      <p>Código de amigo:</p>
+      <div class="code" id="code">BLQ-····-····</div>
+      <a class="button primary" id="open" href="https://play.google.com/store/apps/details?id=com.jcabreramartin.bloqora&amp;hl=es">Abrir en Bloqora</a>
+      <button class="button secondary" id="copy" type="button">Copiar código</button>
+      <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.jcabreramartin.bloqora&amp;hl=es">Conseguir Bloqora en Google Play</a>
+      <p class="note">Si acabas de instalarlo: abre el reto diario, activa el ranking y en «Añadir con código» pulsa «Pegar» (o escribe el código).</p>
+      <p class="note"><a href="privacidad.html">Política de privacidad</a></p>
+    </article>
+  </main>
+  <script>
+    // El código viene en ?c=BLQ-XXXX-XXXX. Solo letras y números del alfabeto
+    // de los códigos (sin 0, O, 1, I ni L), como FriendCode.normalize().
+    (function () {
+      var ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+      var raw = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^0-9A-Z]/g, "");
+      if (raw.length === 11 && raw.indexOf("BLQ") === 0) raw = raw.slice(3);
+      var valid = raw.length === 8 && raw.split("").every(function (c) { return ALPHABET.indexOf(c) >= 0; });
+      var code = valid ? "BLQ-" + raw.slice(0, 4) + "-" + raw.slice(4) : "";
+      var codeBox = document.getElementById("code");
+      var open = document.getElementById("open");
+      var copy = document.getElementById("copy");
+      if (!valid) {
+        codeBox.textContent = "Pide a tu amigo su código";
+        copy.hidden = true;
+        open.textContent = "Conseguir Bloqora en Google Play";
+        return;
+      }
+      codeBox.textContent = code;
+      // En Android, abre el juego si está instalado (bloqora://amigo) y, si
+      // no, Google Play. Fuera de Android, Google Play.
+      if (/Android/i.test(navigator.userAgent)) {
+        open.href = "intent://amigo?c=" + code + "#Intent;scheme=bloqora;package=com.jcabreramartin.bloqora;S.browser_fallback_url=" +
+          encodeURIComponent("https://play.google.com/store/apps/details?id=com.jcabreramartin.bloqora&hl=es") + ";end";
+      }
+      copy.addEventListener("click", function () {
+        var done = function () { copy.textContent = "Código copiado"; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () { window.prompt("Copia el código:", code); });
+        } else {
+          window.prompt("Copia el código:", code);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

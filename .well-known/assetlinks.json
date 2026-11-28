@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jcabreramartin.bloqora",
+      "sha256_cert_fingerprints": [
+        "92:38:92:1C:D3:22:0A:FC:BC:A0:89:7E:E0:ED:E7:F8:43:D1:D7:D7:51:F8:58:41:BC:3A:50:FF:1E:6B:2B:DD"
+      ]
+    }
+  }
+]
