@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de privacidad · Bloqora</title>
-  <meta name="description" content="Política de privacidad del juego Bloqora para Android y navegador: progreso en el dispositivo y copia opcional en Google Play Juegos.">
+  <meta name="description" content="Política de privacidad del juego Bloqora para Android y navegador: progreso en el dispositivo, copia opcional en Google Play Juegos y ranking opcional con amigos.">
   <meta name="theme-color" content="#0b1220">
   <link rel="canonical" href="https://jcabreramartin.github.io/bloqora/privacidad.html">
   <link rel="alternate" hreflang="en" href="https://jcabreramartin.github.io/bloqora/privacy.html">
@@ -30,16 +30,17 @@
     <article class="container legal">
       <a class="breadcrumb" href="./">← Bloqora</a>
       <h1>Política de privacidad de Bloqora</h1>
-      <p class="updated">Última actualización: 28 de noviembre de 2026 · <a href="privacy.html" hreflang="en">English</a> · <a href="privacidade.html" hreflang="pt-BR">Português</a></p>
+      <p class="updated">Última actualización: 12 de diciembre de 2026 · <a href="privacy.html" hreflang="en">English</a> · <a href="privacidade.html" hreflang="pt-BR">Português</a></p>
 
       <p>Bloqora es un juego de puzles para Android desarrollado por Jose Cabrera. También se puede jugar en el navegador (ver «Versión web»). Esta política explica qué datos maneja la aplicación.</p>
 
       <h2>Resumen</h2>
       <ul>
-        <li>Bloqora no tiene anuncios, compras, cuentas propias ni servidores propios.</li>
+        <li>Bloqora no tiene anuncios ni compras.</li>
         <li>Tu progreso se guarda en el móvil.</li>
         <li>Si tienes perfil de <strong>Google Play Juegos</strong>, el juego guarda además una <strong>copia de tu progreso en tu cuenta de Google</strong> (servicio «Partidas guardadas» de Play Juegos). Sirve para recuperarlo si cambias de móvil o reinstalas el juego. Es opcional: puedes desconectarla o borrar la copia desde Ajustes → Copia en la nube.</li>
-        <li>El juego funciona entero sin conexión y sin Play Juegos.</li>
+        <li>Si activas el <strong>ranking con amigos</strong> del reto diario, el juego crea una <strong>cuenta anónima</strong> (sin correo, nombre real, edad ni ubicación) y guarda tus resultados del reto y tu lista de amigos en un servidor de la Unión Europea. Es opcional y puedes borrarlo todo desde Ajustes → Ranking con amigos.</li>
+        <li>El juego funciona entero sin conexión, sin Play Juegos y sin el ranking.</li>
       </ul>
 
       <h2>Responsable</h2>
@@ -69,6 +70,37 @@
       </ul>
       <p><strong>Conservación.</strong> La copia se conserva mientras no la borres tú, ni borres tu perfil de Play Juegos.</p>
 
+      <h2>Ranking del reto con amigos (opcional)</h2>
+      <p>El ranking compara tu resultado del reto diario con el de las personas que tú añadas como amigos. <strong>Está desactivado hasta que lo activas</strong> desde el reto diario; sin activarlo, el juego no se conecta a ningún servidor propio.</p>
+      <p><strong>Qué datos se guardan en el servidor.</strong></p>
+      <ul>
+        <li><strong>Identificador de la cuenta</strong>: un número aleatorio que genera el móvil, y el resumen (hash) de una clave secreta también aleatoria. No incluye correo, nombre real, teléfono, edad ni ubicación.</li>
+        <li><strong>Nombre en el juego</strong>: lo elige el juego al azar de listas propias (por ejemplo, «Bloque Coral 42»). Puedes pedir otro, pero no escribirlo: no hay texto libre.</li>
+        <li><strong>Código de amigo</strong> (por ejemplo, BLQ-7K3P-Q9MX), <strong>lista de amigos</strong>, <strong>solicitudes de amistad</strong> pendientes (quién la envió y cuándo), a quién has <strong>quitado</strong> y cuántas veces has <strong>rechazado</strong> a alguien, para que no pueda volver a enviarte solicitudes.</li>
+        <li><strong>Resultados del reto</strong>: la fecha, el reto, el tiempo, las piezas, si usaste pista, las colocaciones de la partida (para comprobar que la solución es válida) y si la hora se pudo verificar.</li>
+        <li><strong>Inicio de cada intento</strong>: la fecha del reto, el número de intento del día y la hora del servidor.</li>
+        <li><strong>Direcciones IP</strong>: no se guardan en la base de datos. Para limitar las peticiones y las altas de cuentas se guarda durante 2 días un resumen cifrado (HMAC con una clave secreta) de la red de la IP (sin su último tramo), que no permite recuperarla. El proveedor del servidor guarda en sus registros técnicos las peticiones, con su IP, unos días.</li>
+      </ul>
+      <p><strong>Quién los ve.</strong> Solo tus amigos ven tu nombre en el juego y tus resultados (tiempo, piezas, si usaste pista). Tus colocaciones no se muestran a nadie y tu identificador solo lo usa el juego por dentro. No hay buscador de jugadores: solo te puede enviar una solicitud quien tenga tu código o tu enlace de invitación, que compartes tú, y esa persona ve tu nombre en el juego. Nadie entra en tu ranking hasta que <strong>aceptas</strong> su solicitud. Si quitas a un amigo, o rechazas tres veces sus solicitudes, no podrá volver a enviarte otra; también puedes cambiar tu código. Tus amigos guardan en su móvil el último ranking que descargaron, hasta que lo vuelven a abrir.</p>
+      <p><strong>Dónde.</strong> En <strong>Supabase</strong> (Supabase Inc.), con la base de datos y el servidor en la Unión Europea (Fráncfort, Alemania). Supabase actúa como <strong>encargado del tratamiento</strong>, con el acuerdo de tratamiento de datos (DPA) que forma parte de sus Términos del servicio. Supabase es una empresa de Estados Unidos: si algún dato se trata fuera de la Unión Europea (por ejemplo, para darnos soporte), ese acuerdo incluye las cláusulas contractuales tipo de la Comisión Europea. Las comunicaciones van cifradas (HTTPS).</p>
+      <p><strong>Para qué.</strong> Para mostrar el ranking a ti y a tus amigos, y para evitar trampas (comprobar que cada resultado es una solución válida del reto de ese día y anotar la hora del servidor).</p>
+      <p><strong>Base legal.</strong> La prestación del servicio que tú activas, y el interés legítimo en que el ranking sea justo (prevención de trampas).</p>
+      <p><strong>Cuánto tiempo.</strong></p>
+      <ul>
+        <li>Las colocaciones de cada partida, 30 días.</li>
+        <li>Los resultados, 120 días (unas ocho temporadas de 14 días).</li>
+        <li>Los inicios de intento, 7 días.</li>
+        <li>Las solicitudes de amistad sin responder, 60 días.</li>
+        <li>Los resúmenes de red que limitan las peticiones, 2 días.</li>
+        <li>La cuenta, con sus amistades, bloqueos y rechazos, mientras la uses: si pasa <strong>12 meses sin usarse</strong>, se borra sola con todos sus datos.</li>
+      </ul>
+      <p><strong>Copia en la nube.</strong> El identificador y la clave de la cuenta del ranking van dentro de tu archivo de progreso, así que también viajan en la copia de Google Play Juegos (si la usas). Así recuperas tu ranking al cambiar de móvil. Tu nombre, tu código y tus amigos no van en esa copia.</p>
+      <p><strong>Borrar tus datos.</strong></p>
+      <ul>
+        <li>En <strong>Ajustes → Ranking con amigos → Borrar mis datos online</strong>, se borran al momento del servidor la cuenta, el nombre, el código, las amistades, las solicitudes, los bloqueos y todos los resultados. Tu progreso del juego no se toca.</li>
+        <li>Sin el juego, en <a href="borrar-cuenta.html">esta página</a> se explica cómo pedirlo por correo con tu <strong>código de soporte</strong>, que está en Ajustes → Ranking con amigos y solo ves tú.</li>
+      </ul>
+
       <h2>Compartir el resultado del reto</h2>
       <p>Cuando terminas el reto diario, puedes pulsar <strong>Compartir</strong> para mandar un texto con la fecha, el tiempo, las piezas, si usaste pista, tu racha y el enlace del juego en Google Play. Se envía con el menú de compartir de Android a la aplicación que elijas tú (o se copia al portapapeles), y solo si pulsas el botón. El juego no lo envía por su cuenta ni lo recibe el desarrollador.</p>
 
@@ -77,12 +109,14 @@
       <p>Si el jugador decide enviar su registro al desarrollador, este lo usará solo para analizar la prueba del juego y mejorarlo, y no lo compartirá con terceros. Para pedir que se borre un registro recibido, basta con escribir al correo de contacto.</p>
 
       <h2>Permisos</h2>
-      <p>La aplicación pide el permiso de <strong>vibración</strong>, para dar respuesta táctil durante el juego, que se puede desactivar en los ajustes del juego. La copia en la nube pasa por los servicios de Google Play instalados en el móvil y no añade permisos que el jugador tenga que conceder.</p>
+      <p>La aplicación pide el permiso de <strong>vibración</strong>, para dar respuesta táctil durante el juego, que se puede desactivar en los ajustes del juego, y el de <strong>acceso a internet</strong>, para el ranking con amigos. Ninguno de los dos muestra un aviso para concederlo: Android los da al instalar. El juego solo usa internet si activas el ranking; la copia en la nube pasa por los servicios de Google Play instalados en el móvil.</p>
 
       <h2>Servicios de terceros</h2>
       <ul>
         <li><strong>Google Play Juegos</strong> (Google Play Games Services): inicio de sesión del perfil de jugador y copia del progreso, como se explica arriba.</li>
         <li><strong>Google Play</strong>: descarga, instalación y aviso de versión nueva.</li>
+        <li><strong>Supabase</strong> (Supabase Inc., servidores en la Unión Europea): base de datos y servidor del ranking con amigos, solo si lo activas.</li>
+        <li><strong>GitHub Pages</strong> (GitHub Inc.): sirve esta política, la página del enlace de invitación y la de borrado de la cuenta. GitHub puede registrar las visitas según su <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad</a>.</li>
         <li><strong>Valoración en Google Play</strong> (Play In-App Review): en algunos momentos (por ejemplo, al superar el nivel 10), el juego pide a Google Play que muestre su tarjeta para valorar la app. Google decide si la muestra; el juego no sabe si has valorado ni qué has puesto, y no da nada a cambio.</li>
       </ul>
       <p>Bloqora no incluye bibliotecas de publicidad, analítica propia ni seguimiento.</p>
@@ -91,7 +125,7 @@
       <p>Bloqora también se puede jugar en el navegador, en itch.io. En esa versión:</p>
       <ul>
         <li><strong>El progreso y los ajustes se guardan en tu navegador</strong> (almacenamiento local del sitio, IndexedDB), igual que en el móvil: niveles, estrellas, retos, pistas, ajustes y registro de prueba. No salen del navegador. Se borran si borras los datos del sitio en tu navegador.</li>
-        <li><strong>No hay cuentas ni copia en la nube</strong>: no usa Google Play Juegos ni ningún otro servicio de inicio de sesión.</li>
+        <li><strong>No hay cuentas ni copia en la nube</strong>: no usa Google Play Juegos ni ningún otro servicio de inicio de sesión. Tampoco está el <strong>ranking con amigos</strong>.</li>
         <li><strong>No hay analítica ni seguimiento</strong> dentro del juego, y el juego no envía datos a ningún servidor.</li>
         <li><strong>Compartir</strong> el resultado del reto copia el texto al portapapeles, solo si pulsas el botón.</li>
         <li><strong>Juega en Android</strong> (en Ajustes) abre la ficha de Bloqora en Google Play.</li>
@@ -99,7 +133,7 @@
       </ul>
 
       <h2>Tus derechos</h2>
-      <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo al correo de contacto. Los datos de la nube están en tu cuenta de Google y puedes gestionarlos tú mismo como se explica arriba. Si crees que no se han atendido tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>) o ante la autoridad de protección de datos de tu país.</p>
+      <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad de tus datos escribiendo al correo de contacto. Los datos de la nube están en tu cuenta de Google y puedes gestionarlos tú mismo como se explica arriba. Los del ranking los puedes borrar tú desde Ajustes; para el resto de derechos sobre ellos, indica en el correo tu código de soporte (Ajustes → Ranking con amigos). Si crees que no se han atendido tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>) o ante la autoridad de protección de datos de tu país.</p>
 
       <h2>Menores</h2>
       <p>El juego está dirigido a personas de <strong>13 años o más</strong>. No recoge a sabiendas datos de menores de 13 años.</p>
